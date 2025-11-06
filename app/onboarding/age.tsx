@@ -1,0 +1,160 @@
+import { router } from "expo-router"
+import { useEffect, useRef, useState } from "react"
+import {
+    Alert,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from "react-native"
+
+export default function AgeScreen() {
+    const [age, setAge] = useState("")
+    const inputRef = useRef<TextInput>(null)
+
+    const handleContinue = () => {
+        if (
+            !age ||
+            isNaN(Number(age)) ||
+            Number(age) < 1 ||
+            Number(age) > 120
+        ) {
+            Alert.alert("Error", "Please enter a valid age")
+            return
+        }
+
+        router.push("/onboarding/weight")
+    }
+
+    const handleBack = () => {
+        router.back()
+    }
+
+    useEffect(() => {
+        // Auto-focus the input when component mounts
+        const timer = setTimeout(() => {
+            inputRef.current?.focus()
+        }, 100)
+
+        return () => clearTimeout(timer)
+    }, [])
+
+    return (
+        <View style={styles.container}>
+            <View style={styles.content}>
+                <Text style={styles.title}>What&apos;s your age?</Text>
+                <Text style={styles.subtitle}>
+                    This helps us personalize your experience
+                </Text>
+
+                <View style={styles.inputContainer}>
+                    <TextInput
+                        ref={inputRef}
+                        style={styles.input}
+                        value={age}
+                        onChangeText={setAge}
+                        placeholder="0"
+                        placeholderTextColor="#999"
+                        keyboardType="numeric"
+                        maxLength={3}
+                        numberOfLines={1}
+                        multiline
+                    />
+                    <Text style={styles.unit}>years old</Text>
+                </View>
+
+                <TouchableOpacity
+                    style={styles.continueButton}
+                    onPress={handleContinue}
+                >
+                    <Text style={styles.continueButtonText}>Continue</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                    style={styles.backButton}
+                    onPress={handleBack}
+                >
+                    <Text style={styles.backButtonText}>Back</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: "white",
+        paddingTop: 60,
+    },
+    content: {
+        flex: 1,
+        paddingHorizontal: 32,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: "bold",
+        color: "#212528",
+        marginBottom: 8,
+        textAlign: "center",
+    },
+    subtitle: {
+        fontSize: 14,
+        color: "#666",
+        marginBottom: 40,
+        textAlign: "center",
+    },
+    inputContainer: {
+        alignItems: "center",
+        marginBottom: 40,
+        borderWidth: 1,
+        borderColor: "#E9ECEF",
+        borderRadius: 8,
+        padding: 10,
+    },
+    input: {
+        backgroundColor: "transparent",
+        borderWidth: 0,
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        fontSize: 32,
+        fontWeight: "bold",
+        textAlign: "center",
+        width: 100,
+        marginBottom: 8,
+        color: "#212528",
+    },
+    unit: {
+        fontSize: 16,
+        color: "#666",
+        fontWeight: "500",
+    },
+    continueButton: {
+        backgroundColor: "#212528",
+        paddingVertical: 12,
+        paddingHorizontal: 24,
+        borderRadius: 8,
+        width: "100%",
+        maxWidth: 320,
+        alignItems: "center",
+        marginBottom: 16,
+    },
+    continueButtonText: {
+        color: "white",
+        fontSize: 14,
+        fontWeight: "600",
+    },
+    backButton: {
+        paddingVertical: 8,
+        paddingHorizontal: 0,
+        alignSelf: "flex-start",
+    },
+    backButtonText: {
+        color: "#212528",
+        fontSize: 12,
+        fontWeight: "500",
+    },
+})

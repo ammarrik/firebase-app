@@ -18,6 +18,10 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  // Added mappings used in the app UI
+  'flame.fill': 'whatshot',
+  'figure.run': 'directions-run',
+  'checkmark': 'check',
 } as IconMapping;
 
 /**
