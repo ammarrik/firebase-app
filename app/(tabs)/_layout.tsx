@@ -1,3 +1,5 @@
+import React from "react"
+
 import {
     TabList,
     Tabs,
@@ -5,7 +7,7 @@ import {
     TabTrigger,
     TabTriggerSlotProps,
 } from "expo-router/ui"
-import React from "react"
+
 import { Pressable, StyleSheet } from "react-native"
 
 import { IconSymbol } from "@/components/ui/icon-symbol"

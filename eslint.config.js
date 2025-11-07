@@ -2,6 +2,7 @@
 const { defineConfig } = require("eslint/config")
 const expoConfig = require("eslint-config-expo/flat")
 const simpleImportSort = require("eslint-plugin-simple-import-sort")
+const globals = require("globals")
 
 module.exports = defineConfig([
     expoConfig,
@@ -9,6 +10,12 @@ module.exports = defineConfig([
         ignores: ["dist/*"],
     },
     {
+        languageOptions: {
+            globals: {
+                ...globals.browser,
+                ...globals.commonjs,
+            },
+        },
         plugins: {
             "simple-import-sort": simpleImportSort,
         },
@@ -23,8 +30,9 @@ module.exports = defineConfig([
                         ["^\\u0000"],
                         // Type imports
                         ["^.+\\u0000$"],
-                        // Node.js builtins prefixed with `node:`.
-                        ["^expo", "^@expo/*", "^react", "^react-native"],
+                        ["react"],
+                        ["^expo", "^@expo/*"],
+                        ["^react-native", "^@react-native/*"],
                         // Packages.
                         // Things that start with a letter (or digit or underscore), or `@` followed by a letter.
                         ["^@?\\w"],
